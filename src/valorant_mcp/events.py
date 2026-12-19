@@ -24,7 +24,7 @@ _OFFICIAL_INCLUDE = re.compile(
     r"\bVCT\b|champions tour|\bvalorant (champions|masters)\b|^masters\b|^champions\b",
     re.IGNORECASE,
 )
-_OFFICIAL_EXCLUDE = re.compile(r"challengers|ascension|game changers|academy|premier", re.IGNORECASE)
+_OFFICIAL_EXCLUDE = re.compile(r"challengers|ascension|game changers|academy|premier|qualifier", re.IGNORECASE)
 # Regional leagues whose series run in parallel (e.g. Kickoff in all four regions).
 _VCT_REGIONAL_LEAGUE = re.compile(r"^VCT (Americas|EMEA|Pacific|China)$", re.IGNORECASE)
 
