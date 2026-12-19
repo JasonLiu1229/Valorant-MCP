@@ -20,7 +20,9 @@ Times are returned in UTC with an ISO timestamp; Claude converts them to your ti
 
 ## Setup
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Requires [uv](https://docs.astral.sh/uv/) 0.14 or newer. The project runs on **Python 3.15.3**
+(pinned in `.python-version`); uv downloads that Python for you on `uv sync`.
+If uv says it can't find Python 3.15.3, update uv first (`scoop update uv`, or `uv self update`).
 
 ```bash
 git clone <your-repo-url> valorant-mcp

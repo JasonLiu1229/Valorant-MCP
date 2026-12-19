@@ -13,7 +13,7 @@ Features:
 
 import asyncio
 import logging
-from typing import Any, Literal, TypeVar
+from typing import Any, Literal
 from urllib.parse import urlencode
 
 import httpx
@@ -32,7 +32,6 @@ from .models import Match, Player, Team, Tournament
 
 log = logging.getLogger(__name__)
 
-M = TypeVar("M", bound=BaseModel)
 MatchKind = Literal["running", "upcoming", "past"]
 TournamentKind = Literal["running", "upcoming"]
 
@@ -111,7 +110,7 @@ class PandaScoreClient:
 
     # ------------------------------------------------------------------ internals
 
-    async def _search(self, path: str, model: type[M], query: str) -> list[M]:
+    async def _search[M: BaseModel](self, path: str, model: type[M], query: str) -> list[M]:
         """Substring search on name. PandaScore's search is case-sensitive, so
         try the query as typed, then common capitalisations, and stop at the
         first that finds something."""
@@ -200,7 +199,7 @@ def _retry_after(response: httpx.Response) -> int | None:
         return None
 
 
-def _parse_list(model: type[M], data: Any) -> list[M]:
+def _parse_list[M: BaseModel](model: type[M], data: Any) -> list[M]:
     if not isinstance(data, list):
         raise PandaScoreError("PandaScore sent data in an unexpected shape (expected a list).")
     items: list[M] = []

@@ -12,7 +12,7 @@ import sys
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import timedelta
-from typing import Annotated, ParamSpec
+from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -86,10 +86,8 @@ READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotent
 
 # ------------------------------------------------------------- error handling
 
-P = ParamSpec("P")
 
-
-def tool_errors(fn: Callable[P, Awaitable[str]]) -> Callable[P, Awaitable[str]]:
+def tool_errors[**P](fn: Callable[P, Awaitable[str]]) -> Callable[P, Awaitable[str]]:
     """Turn our errors into clean tool errors Claude can explain. Anything
     unexpected is logged in full (to stderr) but shown as a short message."""
 
