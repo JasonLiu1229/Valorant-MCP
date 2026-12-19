@@ -1,0 +1,40 @@
+# ---- Secrets: never commit tokens or keys ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+claude_desktop_config.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ---- Tools and caches ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+
+# ---- Logs and local data ----
+*.log
+*.sqlite
+*.db
+
+# ---- Editors and OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
